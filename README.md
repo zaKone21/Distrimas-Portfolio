@@ -1,8 +1,10 @@
 # DistriMás
 
-Sistema de gestión y toma de pedidos desarrollado como proyecto personal para una distribuidora.
+**Sistema de gestión y toma de pedidos desarrollado como proyecto personal para una distribuidora.**
 
 El proyecto busca reemplazar procesos manuales basados en Excel y centralizar la gestión de productos, clientes, stock, pedidos y cobranzas.
+
+---
 
 ## Soluciones
 
@@ -10,7 +12,7 @@ El proyecto busca reemplazar procesos manuales basados en Excel y centralizar la
 
 Aplicación web orientada a la gestión interna y supervisión de la distribuidora.
 
-Entre sus principales funcionalidades se encuentran:
+**Principales funcionalidades**
 
 * Gestión de productos e inventario
 * Gestión de clientes
@@ -23,7 +25,7 @@ Entre sus principales funcionalidades se encuentran:
 
 Aplicación para dispositivos móviles orientada a que los vendedores puedan agilizar la toma de pedidos en campo.
 
-Entre sus principales funcionalidades se encuentran:
+**Principales funcionalidades**
 
 * Búsqueda de clientes y productos
 * Creación de pedidos
@@ -31,50 +33,33 @@ Entre sus principales funcionalidades se encuentran:
 * Envío de pedidos
 * Consulta de pedidos realizados
 
+---
+
 ## Tecnologías y herramientas
 
-### ERP
-
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* Prisma
-
-### App móvil
-
-* Flutter
-* Dart
-
-### Datos e integraciones
-
-* PostgreSQL
-* Neon
-* n8n
-* Webhooks
-* APIs
+| ERP          | App móvil | Datos e integraciones |
+| ------------ | --------- | --------------------- |
+| Next.js      | Flutter   | PostgreSQL            |
+| React        | Dart      | Neon                  |
+| TypeScript   |           | n8n                   |
+| Tailwind CSS |           | Webhooks              |
+| Prisma       |           | APIs                  |
 
 ### Infraestructura
 
-* Linux
-* VPS
-* Nginx
-* PM2
-* HTTPS / SSL
+`Linux` · `VPS` · `Nginx` · `PM2` · `HTTPS / SSL`
 
 ### Desarrollo
 
-* Git / GitHub
-* Visual Studio Code
-* Antigravity
-* Kilo Code
-* Herramientas de desarrollo asistido por IA
+`Git / GitHub` · `Visual Studio Code` · `Antigravity` · `Kilo Code` · `Herramientas de desarrollo asistido por IA`
+
+---
 
 ## Arquitectura
 
 DistriMás está compuesto por una aplicación web de gestión, una aplicación móvil para vendedores, servicios de integración y una base de datos PostgreSQL centralizada.
 
-mermaid
+```mermaid
 flowchart TB
 
     Internet["Usuarios / Internet"]
@@ -82,7 +67,6 @@ flowchart TB
     Cloudflare["Cloudflare<br/>DNS · Proxy · Seguridad"]
 
     subgraph VPS["VPS - Vultr"]
-
         direction TB
 
         ERP["DistriMás ERP<br/>Next.js · React · TypeScript"]
@@ -90,30 +74,21 @@ flowchart TB
         App["DistriMás App<br/>Flutter"]
 
         N8N["n8n<br/>Workflows · Webhooks · Integraciones"]
-
     end
 
     DB[("PostgreSQL<br/>Neon Cloud")]
 
-
-    %% Entrada del tráfico
     Internet --> Cloudflare
-
     Cloudflare --> ERP
     Cloudflare --> App
 
-    %% Flujo de la App
     App -->|"API / Webhooks"| N8N
     N8N -->|"Lectura / escritura"| DB
 
-    %% Flujo del ERP
     ERP -->|"Acceso a datos"| DB
 
-    %% Integración entre sistemas
     N8N <-->|"Integraciones / automatizaciones"| ERP
 
-
-    %% Estilos
     classDef cloud fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#111827
     classDef app fill:#e8f1ff,stroke:#2563eb,stroke-width:2px,color:#111827
     classDef service fill:#eaf7ee,stroke:#16a34a,stroke-width:2px,color:#111827
@@ -125,12 +100,13 @@ flowchart TB
     class N8N service
     class DB db
     class Internet,VPS infra
-
-    end
+```
 
 Para conocer el funcionamiento general de los componentes:
 
-[Ver arquitectura detallada](docs/arquitectura.md)
+**[Ver arquitectura detallada](arquitectura.md)**
+
+---
 
 ## Experiencia práctica
 
@@ -147,6 +123,8 @@ El desarrollo del proyecto permitió trabajar de forma práctica sobre:
 * Debugging y resolución de problemas
 * Utilización de herramientas de IA como asistencia durante el desarrollo
 
+---
+
 ## Estado
 
-MVP funcional actualmente desplegado y operativo.
+**MVP funcional actualmente desplegado y operativo.**
