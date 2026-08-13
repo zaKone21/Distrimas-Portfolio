@@ -1,116 +1,152 @@
-\# DistriMás
+# DistriMás
 
+Sistema de gestión y toma de pedidos desarrollado como proyecto personal para una distribuidora.
 
+El proyecto busca reemplazar procesos manuales basados en Excel y centralizar la gestión de productos, clientes, stock, pedidos y cobranzas.
 
-Sistema de gestión y toma de pedidos desarrollado como proyecto personal
+## Soluciones
 
-para una distribuidora.
+### DistriMás ERP
 
+Aplicación web orientada a la gestión interna y supervisión de la distribuidora.
 
+Entre sus principales funcionalidades se encuentran:
 
-\## Sobre el proyecto
+* Gestión de productos e inventario
+* Gestión de clientes
+* Ingreso y control de stock
+* Gestión de pedidos
+* Gestión de cobranzas y cuentas corrientes
+* Paneles y métricas para seguimiento de operaciones
 
+### DistriMás App
 
+Aplicación para dispositivos móviles orientada a que los vendedores puedan agilizar la toma de pedidos en campo.
 
-DistriMás ERP, busca reemplazar procesos manuales basados en Excel mediante
+Entre sus principales funcionalidades se encuentran:
 
-una solución centralizada para gestionar productos, clientes, stock y pedidos.
+* Búsqueda de clientes y productos
+* Creación de pedidos
+* Selección de productos y cantidades
+* Envío de pedidos
+* Consulta de pedidos realizados
 
+## Tecnologías y herramientas
 
+### ERP
 
-En cuanto a DistriMás App, se busca agilizar la toma de pedidos de los vendedores 
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Prisma
 
-de la distribuidora con un software simple, rápido y adaptado a dispositivos móviles. 
+### App móvil
 
+* Flutter
+* Dart
 
+### Datos e integraciones
 
-\## Soluciones 
+* PostgreSQL
+* Neon
+* n8n
+* Webhooks
+* APIs
 
+### Infraestructura
 
+* Linux
+* VPS
+* Nginx
+* PM2
+* HTTPS / SSL
 
-\### DistriMás ERP
+### Desarrollo
 
+* Git / GitHub
+* Visual Studio Code
+* Antigravity
+* Kilo Code
+* Herramientas de desarrollo asistido por IA
 
+## Arquitectura
 
-Aplicación web para la gestión interna del negocio.
+DistriMás está compuesto por una aplicación web de gestión, una aplicación móvil para vendedores, servicios de integración y una base de datos PostgreSQL centralizada.
 
+mermaid
+flowchart TB
 
+    Internet["Usuarios / Internet"]
 
-\### DistriMás App
+    Cloudflare["Cloudflare<br/>DNS · Proxy · Seguridad"]
 
+    subgraph VPS["VPS - Vultr"]
 
+        direction TB
 
-Aplicación utilizada para la toma de pedidos por parte de vendedores.
+        ERP["DistriMás ERP<br/>Next.js · React · TypeScript"]
 
+        App["DistriMás App<br/>Flutter"]
 
+        N8N["n8n<br/>Workflows · Webhooks · Integraciones"]
 
-\## Funcionalidades
+    end
 
+    DB[("PostgreSQL<br/>Neon Cloud")]
 
 
-\- Gestión de productos
+    %% Entrada del tráfico
+    Internet --> Cloudflare
 
-\- Gestión de clientes
+    Cloudflare --> ERP
+    Cloudflare --> App
 
-\- Gestión de stock
+    %% Flujo de la App
+    App -->|"API / Webhooks"| N8N
+    N8N -->|"Lectura / escritura"| DB
 
-\- Gestión de cobranzas
+    %% Flujo del ERP
+    ERP -->|"Acceso a datos"| DB
 
-\- Creación de pedidos
+    %% Integración entre sistemas
+    N8N <-->|"Integraciones / automatizaciones"| ERP
 
-\- Seguimiento de pedidos
 
-\- Integración entre sistemas
+    %% Estilos
+    classDef cloud fill:#eef2ff,stroke:#6366f1,stroke-width:2px,color:#111827
+    classDef app fill:#e8f1ff,stroke:#2563eb,stroke-width:2px,color:#111827
+    classDef service fill:#eaf7ee,stroke:#16a34a,stroke-width:2px,color:#111827
+    classDef db fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#111827
+    classDef infra fill:#f9fafb,stroke:#6b7280,stroke-width:2px,color:#111827
 
-\- Automatización de procesos
+    class Cloudflare cloud
+    class ERP,App app
+    class N8N service
+    class DB db
+    class Internet,VPS infra
 
+    end
 
+Para conocer el funcionamiento general de los componentes:
 
-\## Tecnologías y herramientas
+[Ver arquitectura detallada](docs/arquitectura.md)
 
+## Experiencia práctica
 
+El desarrollo del proyecto permitió trabajar de forma práctica sobre:
 
-\- Antigravity CLI
+* Análisis de un problema de negocio
+* Diseño de una solución de software
+* Bases de datos relacionales
+* Automatización de procesos
+* Integración entre aplicaciones
+* APIs y webhooks
+* Control de versiones con Git
+* Despliegue y configuración en VPS
+* Debugging y resolución de problemas
+* Utilización de herramientas de IA como asistencia durante el desarrollo
 
-\- PostgreSQL
+## Estado
 
-\- Neon
-
-\- n8n
-
-\- Flutter
-
-\- Next.js
-
-\- TypeScript
-
-\- Git / GitHub
-
-\- VPS
-
-
-
-\## Arquitectura
-
-
-
-!\[Arquitectura](docs/architecture.png)
-
-
-
-\## Capturas
-
-
-
-...
-
-
-
-\## Estado
-
-
-
-MVP funcional actualmente desplegado.
-
-
-
+MVP funcional actualmente desplegado y operativo.
