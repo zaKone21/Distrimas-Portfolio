@@ -2,7 +2,8 @@
 
 **Sistema de gestión y toma de pedidos desarrollado como proyecto personal para una distribuidora.**
 
-El proyecto busca reemplazar procesos manuales basados en Excel y centralizar la gestión de productos, clientes, stock, pedidos y cobranzas.
+El proyecto, busca hacer más eficiente el funcionamiento de la distribuidora. En campos como en la toma de pedidos, acortando los tiempos para el preventista, con la app mobile. Y en cuanto a administración y
+supervisión de la distribuidora con el ERP web. Con estas 2 soluciones, se hace más eficaz el funcionamiento empresarial, y se transforman mejor los datos en información con mejor alcance para el gerente. 
 
 ---
 
@@ -47,7 +48,7 @@ Aplicación para dispositivos móviles orientada a que los vendedores puedan agi
 
 ### Infraestructura
 
-`Linux` · `VPS` · `Nginx` · `PM2` · `HTTPS / SSL`
+ `VPS Vultr` · `Nginx` · `PM2` · `Cloudflare`
 
 ### Desarrollo
 
@@ -62,7 +63,7 @@ DistriMás está compuesto por una aplicación web de gestión, una aplicación 
 ```mermaid
 flowchart TB
 
-    Internet["Usuarios / Internet"]
+    Internet["Usuarios"]
 
     Cloudflare["Cloudflare<br/>DNS · Proxy · Seguridad"]
 
@@ -108,22 +109,6 @@ Para conocer el funcionamiento general de los componentes:
 
 ---
 
-## Experiencia práctica
-
-El desarrollo del proyecto permitió trabajar de forma práctica sobre:
-
-* Análisis de un problema de negocio
-* Diseño de una solución de software
-* Bases de datos relacionales
-* Automatización de procesos
-* Integración entre aplicaciones
-* APIs y webhooks
-* Control de versiones con Git
-* Despliegue y configuración en VPS
-* Debugging y resolución de problemas
-* Utilización de herramientas de IA como asistencia durante el desarrollo
-
----
 
 ## Estado
 
